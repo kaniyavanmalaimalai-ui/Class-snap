@@ -14,7 +14,7 @@
   <h1>ClassSnap</h1>
   <p class="muted">Snap your class work. Keep it as PDF.</p>
   <form id="authForm" class="panel">
-    <input name="username" placeholder="Username (not email)" title="3-20 letters, numbers or _ (not an email)" required pattern="[A-Za-z0-9_]{3,20}" autocapitalize="none" autocomplete="username">
+    <input name="username" placeholder="Username or email" required autocapitalize="none" autocomplete="username">
     <div id="signupFields" hidden>
       <input name="name" placeholder="Your name" maxlength="60">
       <input name="class" placeholder="Class" maxlength="20">
@@ -56,6 +56,6 @@
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

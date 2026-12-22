@@ -2,6 +2,8 @@ const URL_ = 'https://lelylojvmefbeirvpycc.supabase.co';
 const KEY = 'sb_publishable_vIT0m9lhutxkZ7hooXDP-A_eYp4_Yaa'; // publishable: safe in frontend, RLS protects data
 const db = supabase.createClient(URL_, KEY);
 const $ = (s) => document.querySelector(s);
+// an email typed in the username box becomes the part before @
+const toUsername = (v) => v.trim().toLowerCase().split('@')[0].replace(/[^a-z0-9_]/g, '').slice(0, 20);
 const email = (u) => `${u.trim().toLowerCase()}@users.classsnap.app`;
 let me = null, shared = null, signup = false, sortBy = 'position', unlockedUntil = 0;
 
@@ -453,11 +455,15 @@ $('#authForm').onsubmit = run(async (e) => {
   const form = e.target, f = Object.fromEntries(new FormData(form));
   $('#authBtn').disabled = true;
   try {
+    const typed = f.username.trim().toLowerCase();
+    f.username = toUsername(typed);
+    if (f.username.length < 3) throw new Error('Username needs 3+ letters or numbers');
     if (signup) await callFn('signup', f);
     const { error } = await db.auth.signInWithPassword({ email: email(f.username), password: f.password });
     if (error) throw new Error('Wrong username or password');
     form.reset();
     await openHome();
+    if (typed !== f.username) toast(`Your username: ${f.username}`, 8000);
   } finally { $('#authBtn').disabled = false; }
 });
 async function setPeekCode() {
