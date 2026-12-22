@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClassSnap</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section id="auth">
+    <h1>📸 ClassSnap</h1>
+    <p class="muted">Snap your class work. Keep it as PDF.</p>
+    <form id="authForm" class="card">
+      <input name="username" placeholder="Username" required pattern="[A-Za-z0-9_]{3,20}" autocapitalize="none" autocomplete="username">
+      <div id="signupFields" hidden>
+        <input name="name" placeholder="Your name" maxlength="60">
+        <input name="class" placeholder="Class" maxlength="20">
+      </div>
+      <input name="password" type="password" placeholder="Master Password (8+)" required minlength="8" autocomplete="current-password">
+      <button id="authBtn">Login</button>
+      <button type="button" class="link" id="toggle">New here? Create account</button>
+    </form>
+    <button class="ghost" data-view="peek">👀 Another Notes</button>
+    <footer>Creator &amp; Owner: Kaniyavan</footer>
+  </section>
+
+  <section id="home" hidden>
+    <header><h2 id="who"></h2><button class="ghost" id="logout">Logout</button></header>
+    <div id="subjects" class="tabs"></div>
+    <div class="row">
+      <button class="ghost" id="addSubject">+ Subject</button>
+      <button class="ghost" id="peekSet">Peek Code</button>
+      <button class="ghost" data-view="peek">👀 Another Notes</button>
+    </div>
+    <div id="work" hidden>
+      <div class="row">
+        <button class="ghost" id="renameSubject">Rename</button>
+        <button class="ghost danger" id="delSubject">Delete subject</button>
+        <button class="ghost" id="pdfAll">⬇ Subject PDF</button>
+      </div>
+      <div class="card">
+        <label>Date <input type="date" id="date"></label>
+        <label class="btn">📷 Add photos<input type="file" id="photos" accept="image/*" multiple hidden></label>
+      </div>
+      <div id="notes"></div>
+    </div>
+  </section>
+
+  <section id="peek" hidden>
+    <header><h2>👀 Another Notes</h2><button class="ghost" id="back">Back</button></header>
+    <form id="peekForm" class="card">
+      <input name="username" placeholder="Friend's username" required autocapitalize="none">
+      <input name="code" type="password" placeholder="Peek Code" required autocomplete="off">
+      <button>View notes</button>
+    </form>
+    <h3 id="peekWho"></h3>
+    <div id="peekNotes"></div>
+  </section>
+</main>
+<p id="toast" role="status" hidden></p>
+<dialog id="ask">
+  <form method="dialog">
+    <p id="askText"></p>
+    <input id="askInput">
+    <div class="row"><button value="ok">OK</button><button value="no" class="ghost" formnovalidate>Cancel</button></div>
+  </form>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
